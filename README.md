@@ -1,3 +1,5 @@
+[Explore my eight projects](https://darshan-bhadane-projects.vercel.app/)
+
 # 💫 About Me:
 🎓 CS & AI Student at VIT Pune<br>⚡ Diploma in Electronics & Telecom — Govt. Polytechnic Nashik<br>🔭 Currently building: Agentrix — AI Agent Observability Platform<br>🌱 Exploring AI, Full-Stack & Agentic AI<br>💡 Bridging hardware & software —Arduino → Next.js, LLMs<br>🐍 Python | ⚙️ C++ | 🤖 AI & Automation | 🎨 Frontend Developer<br>📍 Nashik | Pune, Maharashtra, India
 
