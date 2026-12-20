@@ -1,3 +1,79 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Binary search · Darshan Bhadane</title>
-<style>*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:40px 5%;background:#f4f6f3;color:#142f31;font:17px/1.5 system-ui}nav,article{display:flex;justify-content:space-between;align-items:center;gap:10px}nav{border-bottom:1px solid #b6c6bd;padding-bottom:19px}a{color:#06635c;text-decoration:none;font-weight:600}h1{font:normal clamp(42px,7vw,78px)/1.05 Georgia;letter-spacing:-.04em;margin:14px 0}small{display:block;text-transform:uppercase;letter-spacing:.13em;color:#426361;margin-top:56px;font-size:12px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:16px;margin-top:38px}article,main{background:white;border:1px solid #d9e3db;border-radius:16px;padding:24px}article{align-items:start;flex-direction:column}article:hover{border-color:#008070}article b{font-size:22px}p{max-width:640px;color:#435b58}main{margin:30px 0}input,textarea,button,select{font:inherit;border-radius:8px;padding:12px;border:1px solid #abc1bb;max-width:100%}input,textarea,select{display:block;width:100%;margin:6px 0 16px}button{background:#075c54;color:white;cursor:pointer}output{display:block;background:#edf7f1;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:18px;border-radius:10px}footer{margin:40px 0;font-size:14px}</style>
-<nav><a href="/">Darshan Bhadane</a><a href="https://github.com/darshanbhadane2007-star/DSA">GitHub ↗</a></nav><small>Interactive demo &nbsp; / &nbsp; Binary search</small><h1>Binary search</h1><p>Trace each comparison in a sorted list of integers.</p><main><label>Sorted integers<input maxlength="1500" value="2, 5, 9, 14, 18, 31, 43"></label><label>Target<input maxlength="1500" value="18"></label><button>Trace search</button><output>Ready</output></main><footer><a href="/">← All projects</a></footer><script>let run,vals=()=>Array.from(document.querySelectorAll('input'),e=>e.value),show=x=>document.querySelector('output').textContent=x;run=()=>{let [s,t]=vals(),a=s.split(',').map(Number);if(![...s.split(','),t].every(x=>x.trim()&&Number.isSafeInteger(+x))||a.some((x,i)=>i&&x<a[i-1]))return show('Enter integers in ascending order.');let l=0,h=a.length-1,r=[];while(l<=h){let m=Math.floor((l+h)/2);r.push('Indices '+l+'–'+h+'   →   a['+m+'] = '+a[m]);if(a[m]==+t)return show(r.join('\n')+'\nFound at index '+m);if(a[m]<+t)l=m+1;else h=m-1}show(r.join('\n')+'\nTarget absent')};run();document.querySelector('button').onclick=async()=>{try{await run()}catch{show('Operation failed. Check your browser and network.')}}</script>
+<meta name="description" content="Trace each comparison in a sorted list of integers. Indexing starts at 0. With duplicates, the first matching midpoint is returned.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://darshan-bhadane-projects.vercel.app/search/">
+<meta property="og:title" content="Binary search · Darshan Bhadane">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Trace each comparison in a sorted list of integers. Indexing starts at 0. With duplicates, the first matching midpoint is returned.">
+<meta property="og:url" content="https://darshan-bhadane-projects.vercel.app/search/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23103f38'/%3E%3Ctext x='24' y='33' font-family='sans-serif' font-size='25' text-anchor='middle' fill='white'%3EB%3C/text%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:40px 5%;background:#f4f6f3;color:#142f31;font:17px/1.5 system-ui}nav,article{display:flex;justify-content:space-between;align-items:center;gap:10px}nav{border-bottom:1px solid #b6c6bd;padding-bottom:19px}a{color:#06635c;text-decoration:none;font-weight:600}h1{font:normal clamp(42px,7vw,78px)/1.05 Georgia;letter-spacing:-.04em;margin:14px 0}small{display:block;text-transform:uppercase;letter-spacing:.13em;color:#426361;margin-top:56px;font-size:12px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:16px;margin-top:38px}article,main{background:white;border:1px solid #d9e3db;border-radius:16px;padding:24px}article{align-items:start;flex-direction:column}article:hover{border-color:#008070}article b{font-size:22px}p{max-width:640px;color:#435b58}main{margin:30px 0}input,textarea,button,select{font:inherit;border-radius:8px;padding:12px;border:1px solid #abc1bb;max-width:100%}input,textarea,select{display:block;width:100%;margin:6px 0 16px}button{background:#075c54;color:white;cursor:pointer}output{display:block;background:#edf7f1;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:18px;border-radius:10px}footer{margin:40px 0;font-size:14px}a:hover{text-decoration:underline}:focus-visible{outline:3px solid #8e640d;outline-offset:3px}
+nav,footer{flex-wrap:wrap}button{min-height:44px;font-weight:600}button:hover{background:#10443d}button:disabled{opacity:.65;cursor:progress}
+button[type=reset]{background:white;color:#075c54}form{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+[aria-invalid=true]{border:2px solid #934120}output[data-error=true]{background:#fff3e4;color:#723410}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+h1{overflow-wrap:anywhere}input{min-width:0}
+@media(max-width:560px){body{padding-top:22px}main{padding:16px}small{margin-top:32px}h1{font-size:37px}nav{gap:6px;font-size:15px}button{font-size:15px}}
+</style>
+<nav><a href="https://darshan-bhadane-projects.vercel.app/">Darshan Bhadane</a><a href="https://github.com/darshanbhadane2007-star/DSA">GitHub ↗</a></nav><small>Interactive demo &nbsp; / &nbsp; Binary search</small><h1>Binary search</h1><p>Trace each comparison in a sorted list of integers. Indexing starts at 0. With duplicates, the first matching midpoint is returned.</p><main><form novalidate><label>Sorted integers<input maxlength="1500" value="2, 5, 9, 14, 18, 31, 43"></label><label>Target<input maxlength="1500" value="18"></label><div class="actions"><button type="submit">Trace search</button></div></form><output aria-live="polite" aria-atomic="true">Ready</output></main><footer><a href="https://darshan-bhadane-projects.vercel.app/">← All projects</a></footer><script>
+const form = document.querySelector('form')
+const inputs = [...form.querySelectorAll('input,select')]
+const output = document.querySelector('output')
+const submit = form.querySelector('button')
+function show(text, error = false) {
+  output.dataset.error = String(error)
+  output.textContent = text
+}
+function invalid(index,message) {
+  inputs[index].setAttribute('aria-invalid','true')
+  inputs[index].focus()
+  show(message,true)
+}
+function whole(value) {
+  return /^[+-]?\d+$/.test(value) && Number.isSafeInteger(Number(value))
+}
+function vals() { return inputs.map(input=>input.value.trim()) }
+
+function run(){
+  const [raw,target]=vals(), parts=raw.split(',').map(s=>s.trim())
+  if (!parts.every(whole)) return invalid(0,'Use comma-separated whole numbers. Remove blank entries and decimals.')
+  const items=parts.map(Number)
+  if (items.some((n,i)=>i>0 && n<items[i-1])) return invalid(0,'Arrange the list in ascending order. Equal values are allowed.')
+  if (!whole(target)) return invalid(1,'Enter a whole number for the target.')
+  let left=0,right=items.length-1
+  const trace=[]
+  while(left<=right){
+    const mid=Math.floor((left+right)/2), value=items[mid]
+    const step='Range '+left+'–'+right+'  ·  index '+mid+' = '+value
+    if (value===Number(target)){
+      trace.push(step+'  ·  match')
+      return show('Found at index '+mid+'\n'+trace.length+' comparison(s)\n\n'+trace.join('\n'))
+    }
+    const higher=value<Number(target)
+    trace.push(step+(higher?'  →  search right':'  →  search left'))
+    if (higher) left=mid+1
+    else right=mid-1
+  }
+  show('Target absent (−1)\n'+trace.length+' comparison(s)\n\n'+trace.join('\n'))
+}
+run()
+
+form.oninput = () => {
+  for (const field of inputs) field.removeAttribute('aria-invalid')
+  show('Ready to evaluate the updated values.')
+}
+form.onsubmit = async event => {
+  event.preventDefault()
+  if (submit.disabled) return
+  submit.disabled = true
+  form.setAttribute('aria-busy','true')
+  try {
+    await run()
+  } catch (error) {
+    show(error.name==='AbortError' ? 'Request timed out. Retry when connected.' : 'Could not complete the operation. Check your connection and try again.',true)
+  } finally {
+    submit.disabled=false
+    form.setAttribute('aria-busy','false')
+  }
+}
+</script></html>

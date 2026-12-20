@@ -1,3 +1,59 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SecureMail · Darshan Bhadane</title>
-<style>*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:40px 5%;background:#f4f6f3;color:#142f31;font:17px/1.5 system-ui}nav,article{display:flex;justify-content:space-between;align-items:center;gap:10px}nav{border-bottom:1px solid #b6c6bd;padding-bottom:19px}a{color:#06635c;text-decoration:none;font-weight:600}h1{font:normal clamp(42px,7vw,78px)/1.05 Georgia;letter-spacing:-.04em;margin:14px 0}small{display:block;text-transform:uppercase;letter-spacing:.13em;color:#426361;margin-top:56px;font-size:12px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:16px;margin-top:38px}article,main{background:white;border:1px solid #d9e3db;border-radius:16px;padding:24px}article{align-items:start;flex-direction:column}article:hover{border-color:#008070}article b{font-size:22px}p{max-width:640px;color:#435b58}main{margin:30px 0}input,textarea,button,select{font:inherit;border-radius:8px;padding:12px;border:1px solid #abc1bb;max-width:100%}input,textarea,select{display:block;width:100%;margin:6px 0 16px}button{background:#075c54;color:white;cursor:pointer}output{display:block;background:#edf7f1;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:18px;border-radius:10px}footer{margin:40px 0;font-size:14px}</style>
-<nav><a href="/">Darshan Bhadane</a><a href="https://github.com/darshanbhadane2007-star/Secure-Email-Communication-System-Using-RSA-and-AES-Hbrid-Encryption">GitHub ↗</a></nav><small>Interactive demo &nbsp; / &nbsp; SecureMail</small><h1>SecureMail</h1><p>Encrypt and decrypt sample text with Web Crypto. Keys stay in this tab. This demo does not send email.</p><main><label>Sample message<input maxlength="1500" value="Hello from SecureMail"></label><button>Run round trip</button><output>Ready</output></main><footer><a href="/">← All projects</a></footer><script>let run,vals=()=>Array.from(document.querySelectorAll('input'),e=>e.value),show=x=>document.querySelector('output').textContent=x;run=async()=>{show('Creating ephemeral keys…');let c=crypto.subtle,k=await c.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},false,['wrapKey','unwrapKey']),a=await c.generateKey({name:'AES-GCM',length:256},true,['encrypt']),v={name:'AES-GCM',iv:crypto.getRandomValues(new Uint8Array(12))},e=await c.encrypt(v,a,new TextEncoder().encode(vals()[0])),w=await c.wrapKey('raw',a,k.publicKey,'RSA-OAEP'),d=await c.unwrapKey('raw',w,k.privateKey,'RSA-OAEP','AES-GCM',false,['decrypt']);show('AES-GCM ciphertext\n'+btoa(String.fromCharCode(...new Uint8Array(e)))+'\n\nRSA-wrapped key · '+w.byteLength+' bytes\n\nRecovered text\n'+new TextDecoder().decode(await c.decrypt(v,d,e)))};document.querySelector('button').onclick=async()=>{try{await run()}catch{show('Operation failed. Check your browser and network.')}}</script>
+<meta name="description" content="Encrypt and decrypt sample text with Web Crypto. Keys stay in this tab. This demo does not send email.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://darshan-bhadane-projects.vercel.app/securemail/">
+<meta property="og:title" content="SecureMail · Darshan Bhadane">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Encrypt and decrypt sample text with Web Crypto. Keys stay in this tab. This demo does not send email.">
+<meta property="og:url" content="https://darshan-bhadane-projects.vercel.app/securemail/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23103f38'/%3E%3Ctext x='24' y='33' font-family='sans-serif' font-size='25' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:40px 5%;background:#f4f6f3;color:#142f31;font:17px/1.5 system-ui}nav,article{display:flex;justify-content:space-between;align-items:center;gap:10px}nav{border-bottom:1px solid #b6c6bd;padding-bottom:19px}a{color:#06635c;text-decoration:none;font-weight:600}h1{font:normal clamp(42px,7vw,78px)/1.05 Georgia;letter-spacing:-.04em;margin:14px 0}small{display:block;text-transform:uppercase;letter-spacing:.13em;color:#426361;margin-top:56px;font-size:12px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:16px;margin-top:38px}article,main{background:white;border:1px solid #d9e3db;border-radius:16px;padding:24px}article{align-items:start;flex-direction:column}article:hover{border-color:#008070}article b{font-size:22px}p{max-width:640px;color:#435b58}main{margin:30px 0}input,textarea,button,select{font:inherit;border-radius:8px;padding:12px;border:1px solid #abc1bb;max-width:100%}input,textarea,select{display:block;width:100%;margin:6px 0 16px}button{background:#075c54;color:white;cursor:pointer}output{display:block;background:#edf7f1;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:18px;border-radius:10px}footer{margin:40px 0;font-size:14px}a:hover{text-decoration:underline}:focus-visible{outline:3px solid #8e640d;outline-offset:3px}
+nav,footer{flex-wrap:wrap}button{min-height:44px;font-weight:600}button:hover{background:#10443d}button:disabled{opacity:.65;cursor:progress}
+button[type=reset]{background:white;color:#075c54}form{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+[aria-invalid=true]{border:2px solid #934120}output[data-error=true]{background:#fff3e4;color:#723410}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+h1{overflow-wrap:anywhere}input{min-width:0}
+@media(max-width:560px){body{padding-top:22px}main{padding:16px}small{margin-top:32px}h1{font-size:37px}nav{gap:6px;font-size:15px}button{font-size:15px}}
+</style>
+<nav><a href="https://darshan-bhadane-projects.vercel.app/">Darshan Bhadane</a><a href="https://github.com/darshanbhadane2007-star/Secure-Email-Communication-System-Using-RSA-and-AES-Hbrid-Encryption">GitHub ↗</a></nav><small>Interactive demo &nbsp; / &nbsp; SecureMail</small><h1>SecureMail</h1><p>Encrypt and decrypt sample text with Web Crypto. Keys stay in this tab. This demo does not send email.</p><main><form novalidate><label>Sample message<input maxlength="1500" value="Hello from SecureMail"></label><div class="actions"><button type="submit">Run round trip</button></div></form><output aria-live="polite" aria-atomic="true">Ready</output></main><footer><a href="https://darshan-bhadane-projects.vercel.app/">← All projects</a></footer><script>
+const form = document.querySelector('form')
+const inputs = [...form.querySelectorAll('input,select')]
+const output = document.querySelector('output')
+const submit = form.querySelector('button')
+function show(text, error = false) {
+  output.dataset.error = String(error)
+  output.textContent = text
+}
+function invalid(index,message) {
+  inputs[index].setAttribute('aria-invalid','true')
+  inputs[index].focus()
+  show(message,true)
+}
+function whole(value) {
+  return /^[+-]?\d+$/.test(value) && Number.isSafeInteger(Number(value))
+}
+function vals() { return inputs.map(input=>input.value.trim()) }
+async function run(){
+const message=inputs[0].value
+if(!message.trim()) return invalid(0,'Enter a sample message.')
+if(!globalThis.crypto?.subtle)return show('Open this demo over HTTPS to enable browser encryption.',true)
+show('Creating ephemeral keys…');let c=crypto.subtle,k=await c.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},false,['wrapKey','unwrapKey']),a=await c.generateKey({name:'AES-GCM',length:256},true,['encrypt']),v={name:'AES-GCM',iv:crypto.getRandomValues(new Uint8Array(12))},e=await c.encrypt(v,a,new TextEncoder().encode(message)),w=await c.wrapKey('raw',a,k.publicKey,'RSA-OAEP'),d=await c.unwrapKey('raw',w,k.privateKey,'RSA-OAEP','AES-GCM',false,['decrypt']);show('AES-GCM ciphertext\n'+btoa(String.fromCharCode(...new Uint8Array(e)))+'\n\nRSA-wrapped key · '+w.byteLength+' bytes\n\nRecovered text\n'+new TextDecoder().decode(await c.decrypt(v,d,e)))};
+form.oninput = () => {
+  for (const field of inputs) field.removeAttribute('aria-invalid')
+  show('Ready to evaluate the updated values.')
+}
+form.onsubmit = async event => {
+  event.preventDefault()
+  if (submit.disabled) return
+  submit.disabled = true
+  form.setAttribute('aria-busy','true')
+  try {
+    await run()
+  } catch (error) {
+    show(error.name==='AbortError' ? 'Request timed out. Retry when connected.' : 'Could not complete the operation. Check your connection and try again.',true)
+  } finally {
+    submit.disabled=false
+    form.setAttribute('aria-busy','false')
+  }
+}
+</script></html>
